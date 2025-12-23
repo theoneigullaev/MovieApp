@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MovieApp{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="{% url 'movie_list' %}" class="logo">MOVIE<span>APP</span></a>
+            <nav class="nav-links">
+                <a href="{% url 'movie_list' %}">Главная</a>
+                
+            </nav>
+            <form action="#" method="GET" class="search-bar">
+                <input type="text" name="q" placeholder="Поиск фильмов...">
+                <button type="submit">Найти</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+  <footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-info">
+            <h2 class="footer-logo">MOVIE<span>APP</span></h2>
+            <p>Твой любимый кинотеатр с лучшими подборками фильмов онлайн. Смотри везде, где есть интернет.</p>
+        </div>
+        
+        <div class="footer-links">
+            <h3>Навигация</h3>
+            <ul>
+                <li><a href="{% url 'movie_list' %}">Главная</a></li>
+                <li><a href="#">Новинки</a></li>
+                <li><a href="#">Сериалы</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-social">
+            <h3>Мы в соцсетях</h3>
+            <div class="social-icons">
+                <a href="#" class="social-link">VK</a>
+                <a href="#" class="social-link">TG</a>
+                <a href="#" class="social-link">YT</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2025 MovieApp. Сделано с душой для любителей кино.
+    </div>
+</footer>
+</body>
+</html>

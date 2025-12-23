@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}{{ movie.title }} — MovieApp{% endblock %}
+
+{% block content %}
+<div class="movie-detail-container">
+    <div class="detail-header">
+        <div class="detail-poster">
+            <img src="{{ movie.poster}}" alt="{{ movie.title }}">
+        </div>
+        <div class="detail-content">
+            <nav class="breadcrumb">
+                <a style="color: aliceblue ; text-decoration: none;" href="{% url 'movie_list' %}">← Назад к списку</a>
+            </nav>
+            <h1 class="movie-title">{{ movie.title }}</h1>
+            <div class="movie-meta">
+                <span class="year">{{ movie.year }}</span>
+                <span class="separator">|</span>
+                <span class="genre">{{ movie.genre }}</span>
+                <span class="rating-star">★ {{ movie.rating|default:"N/A" }}</span>
+            </div>
+            <div class="description-box">
+                <h3>О фильме</h3>
+                <p>{{ movie.description }}</p>
+            </div>
+           {% for movie in movies %}
+    <div class="card">
+        <h3>{{ movie.title }}</h3>
+        <a href="{% url 'movie_detail' movie.pk %}" class="btn-primary">Смотреть</a>
+    </div>
+{% endfor %}
+<div class="video-section">
+    <h2>Смотреть онлайн</h2>
+    
+    {% if movie.iframe_url %}
+       <div class="video-container">
+    {% if movie.iframe_url %}
+        <iframe 
+            src="{{ movie.iframe_url }}" 
+            width="100%" 
+            height="500" 
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture;" 
+            frameborder="0" 
+            allowfullscreen>
+        </iframe>
+    {% else %}
+        <p style="color: white; text-align: center;">Видео скоро появится!</p>
+    {% endif %}
+</div>
+    {% endif %}
+</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

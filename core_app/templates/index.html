@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Главная — MovieApp{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Популярное сейчас</h1>
+</section>
+
+<div class="movie-grid">
+    {% for movie in movies %}
+    <div class="movie-card">
+        <div class="card-image">
+            {% if movie.poster %}
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+            {% else %}
+                <img src="https://via.placeholder.com/300x450" alt="Постер отсутствует">
+            {% endif %}
+            <div class="rating-badge">{{ movie.rating|default:"7.5" }}</div>
+        </div>
+        <div class="card-info">
+            <h3>{{ movie.title }}</h3>
+            <p>{{ movie.year }} • {{ movie.genre }}</p>
+            <a href="{% url 'movie_detail' movie.pk %}" class="btn-primary">Смотреть</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>Фильмы не найдены.</p>
+    {% endfor %}
+</div>
+{% endblock %}
